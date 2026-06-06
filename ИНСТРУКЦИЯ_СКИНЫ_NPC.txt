@@ -1,0 +1,80 @@
+============================================
+ИНСТРУКЦИЯ: ГДЕ ВСТАВИТЬ СКИНЫ ДЛЯ NPC
+============================================
+
+ГДЕ НАХОДИТСЯ КОД:
+------------------
+Файл: core/src/main/java/mygoodworld/com/GameScreen.java
+Метод: loadNPCSprite(String npcName)
+Строки: примерно 1040-1070
+
+КАК ДОБАВИТЬ СКИН ДЛЯ NPC:
+---------------------------
+
+1. Откройте файл GameScreen.java
+2. Найдите метод loadNPCSprite
+3. Добавьте новый блок if/else if для вашего NPC
+
+ПРИМЕР:
+
+} else if (npcNameLower.contains("polkovnik") || npcNameLower.contains("полковник")) {
+    // Скин для полковника
+    npcTexture = loadTexture("polkovnik.png", new Color(1f, 1f, 1f, 1f));
+    tileX = 0; tileY = 0;
+}
+
+ПАРАМЕТРЫ:
+----------
+- npcNameLower.contains("имя") - проверка имени NPC (регистр не важен)
+  Используйте имя, которое вы указали в карте (Tiled) для объекта NPC
+
+- loadTexture("имя_файла.png", Color) - загрузка текстуры
+  Файл должен находиться в папке: assets/
+  Color - цвет для тонирования (обычно new Color(1f, 1f, 1f, 1f) = без изменений)
+
+- tileX, tileY - координаты тайла в спрайт-листе
+  Если у вас отдельный файл для каждого NPC, используйте: tileX = 0, tileY = 0
+  Если используете тайл-лист, укажите координаты нужного тайла
+
+ПРИМЕРЫ ДЛЯ РАЗНЫХ NPC:
+-----------------------
+
+// Полковник
+else if (npcNameLower.contains("polkovnik") || npcNameLower.contains("полковник")) {
+    npcTexture = loadTexture("polkovnik.png", new Color(1f, 1f, 1f, 1f));
+    tileX = 0; tileY = 0;
+}
+
+// NPC в гильдии
+else if (npcNameLower.contains("gildia") || npcNameLower.contains("гильдия")) {
+    npcTexture = loadTexture("guild_npc.png", new Color(1f, 1f, 1f, 1f));
+    tileX = 0; tileY = 0;
+}
+
+// Торговец
+else if (npcNameLower.contains("trader") || npcNameLower.contains("торговец")) {
+    npcTexture = loadTexture("trader.png", new Color(1f, 1f, 1f, 1f));
+    tileX = 0; tileY = 0;
+}
+
+ВАЖНО:
+------
+- Имя NPC проверяется по тому, что вы указали в карте (Tiled) в поле "name" объекта
+- Файлы текстур должны быть в папке assets/
+- Если имя NPC не найдено, будет использован скин по умолчанию (rogues.png)
+
+============================================
+ЧТО БЫЛО ИЗМЕНЕНО:
+============================================
+
+1. Добавлена поддержка реплик игрока в диалогах
+   - Теперь диалоги могут содержать реплики как от NPC, так и от игрока
+   - Портрет игрока отображается справа, портрет NPC - слева
+
+2. Создан класс DialogueLine для хранения реплик с указанием автора
+
+3. Обновлены все диалоги, добавлены реплики игрока
+
+4. Добавлены подробные комментарии в метод loadNPCSprite с инструкциями
+
+============================================
